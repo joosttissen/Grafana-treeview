@@ -77,5 +77,8 @@
     "react-dom": "^18.3.0",
     "react-window": "^1.8.10"
   },
-  "packageManager": "npm@11.6.2"
+  "packageManager": "npm@11.6.2",
+  "overrides": {
+    "serialize-javascript": "^7.0.4"
+  }
 }
