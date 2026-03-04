@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { GrafanaTheme2, PanelProps } from '@grafana/data';
 import { locationService } from '@grafana/runtime';
-import { Checkbox, HorizontalGroup, Input, useStyles2 } from '@grafana/ui';
+import { Checkbox, Input, useStyles2 } from '@grafana/ui';
 import { css } from '@emotion/css';
 import { FixedSizeList as List, ListChildComponentProps } from 'react-window';
 import { FlatTreeNode, TreeNode, TreePickerOptions } from '../types';
@@ -111,6 +111,14 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
   const [search, setSearch] = useState('');
   const [selectedPaths, setSelectedPaths] = useState<Set<string>>(new Set());
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const [listHeight, setListHeight] = useState(height - 60);
+
+  useEffect(() => {
+    if (!toolbarRef.current) { return; }
+    const toolbarH = toolbarRef.current.getBoundingClientRect().height;
+    setListHeight(Math.max(height - toolbarH - 16, 40));
+  }, [height, width]);
 
   // Lazy-load state
   const [lazyTree, setLazyTree] = useState<TreeNode[]>([]);
@@ -314,19 +322,19 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
 
   return (
     <div className={styles.wrapper} style={{ width, height }}>
-      <HorizontalGroup className={styles.toolbar} justify="space-between" spacing="sm">
+      <div ref={toolbarRef} className={styles.toolbar} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <Input
-          placeholder={`DEBUG: ${data.series.length}fr / ${rows.length}rows / ${visibleNodes.length}visible`}
+          placeholder="Zoek tags..."
           value={search}
           onChange={(event) => setSearch(event.currentTarget.value)}
           width={40}
         />
         <span className={styles.helper}>{selectedPaths.size} geselecteerd</span>
-      </HorizontalGroup>
+      </div>
 
       <div className={styles.tree}>
         <List
-          height={Math.max(height - 64, 80)}
+          height={listHeight}
           width={Math.max(width - 2, 80)}
           itemCount={visibleNodes.length}
           itemSize={ROW_HEIGHT}
