@@ -130,7 +130,8 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
         continue;
       }
       for (let index = 0; index < pathField.values.length; index++) {
-        const path = String(pathField.values.get(index) ?? '').trim();
+        const raw = (pathField.values as unknown as unknown[])[index];
+        const path = String(raw ?? '').trim();
         if (path.length > 0) {
           result.push({ path });
         }
