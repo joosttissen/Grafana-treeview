@@ -69,16 +69,23 @@ const getStyles = (theme: GrafanaTheme2) => ({
     whiteSpace: 'nowrap',
   }),
   expander: css({
-    width: 14,
-    textAlign: 'center',
+    width: 20,
+    height: 20,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
     cursor: 'pointer',
     userSelect: 'none',
     flexShrink: 0,
-    fontSize: 10,
-    color: theme.colors.text.secondary,
+    fontSize: 14,
+    color: theme.colors.text.primary,
+    borderRadius: 3,
+    '&:hover': {
+      background: theme.colors.action.hover,
+    },
   }),
   spacer: css({
-    width: 14,
+    width: 20,
     flexShrink: 0,
   }),
   folderIcon: css({
@@ -308,11 +315,20 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
 
         {/* Checkbox + label */}
         <div className={styles.labelWrap}>
-          <Checkbox
-            value={isChecked}
-            label={node.name}
-            onChange={(event) => toggleSelection(node, event.currentTarget.checked)}
-          />
+          {node.isFolder && !options.enableFolderSelect ? (
+            <span
+              style={{ cursor: 'pointer', userSelect: 'none' }}
+              onClick={() => toggleExpanded(node)}
+            >
+              {node.name}
+            </span>
+          ) : (
+            <Checkbox
+              value={isChecked}
+              label={node.name}
+              onChange={(event) => toggleSelection(node, event.currentTarget.checked)}
+            />
+          )}
         </div>
       </div>
     );
