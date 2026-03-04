@@ -231,6 +231,7 @@ jobs:
 
   publish-report:
     if: ${{ always() && !cancelled() }}
+    continue-on-error: true
     permissions:
       contents: write
       id-token: write
