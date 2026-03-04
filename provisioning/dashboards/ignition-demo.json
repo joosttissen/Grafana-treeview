@@ -385,14 +385,10 @@
       "type": "timeseries",
       "transformations": [
         {
-          "id": "merge",
-          "options": {}
-        },
-        {
           "id": "filterFieldsByName",
           "options": {
             "include": {
-              "pattern": "Time|${selected_tags:regex}"
+              "pattern": "[Tt]ime|${selected_tags:regex}"
             }
           }
         }
@@ -501,14 +497,10 @@
       "type": "timeseries",
       "transformations": [
         {
-          "id": "merge",
-          "options": {}
-        },
-        {
           "id": "filterFieldsByName",
           "options": {
             "include": {
-              "pattern": "Time|${selected_tags:regex}"
+              "pattern": "[Tt]ime|${selected_tags:regex}"
             }
           }
         }
