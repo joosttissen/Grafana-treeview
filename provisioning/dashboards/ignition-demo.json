@@ -1,0 +1,522 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": 2,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "trlxrdZVk"
+      },
+      "gridPos": {
+        "h": 24,
+        "w": 7,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "variableName": "selected_tags",
+        "delimiter": "/",
+        "rootFilter": "",
+        "defaultExpandDepth": 1,
+        "enableFolderSelect": false,
+        "enableLazyLoad": false
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "A",
+          "scenarioId": "raw_frame",
+          "rawFrameContent": "[{\"schema\":{\"name\":\"sqlth_te\",\"fields\":[{\"name\":\"id\",\"type\":\"number\",\"typeInfo\":{\"frame\":\"int64\"}},{\"name\":\"tagpath\",\"type\":\"string\",\"typeInfo\":{\"frame\":\"string\"}}]},\"data\":{\"values\":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54],[\"Site1/Boilers/Boiler1/InletTemperature\",\"Site1/Boilers/Boiler1/OutletTemperature\",\"Site1/Boilers/Boiler1/InletPressure\",\"Site1/Boilers/Boiler1/OutletPressure\",\"Site1/Boilers/Boiler1/FlowRate\",\"Site1/Boilers/Boiler1/Status\",\"Site1/Boilers/Boiler1/AlarmActive\",\"Site1/Boilers/Boiler2/InletTemperature\",\"Site1/Boilers/Boiler2/OutletTemperature\",\"Site1/Boilers/Boiler2/InletPressure\",\"Site1/Boilers/Boiler2/OutletPressure\",\"Site1/Boilers/Boiler2/FlowRate\",\"Site1/Boilers/Boiler2/Status\",\"Site1/Boilers/Boiler2/AlarmActive\",\"Site1/Pumps/Pump1/Speed\",\"Site1/Pumps/Pump1/Current\",\"Site1/Pumps/Pump1/FlowRate\",\"Site1/Pumps/Pump1/DischargePressure\",\"Site1/Pumps/Pump1/Status\",\"Site1/Pumps/Pump2/Speed\",\"Site1/Pumps/Pump2/Current\",\"Site1/Pumps/Pump2/FlowRate\",\"Site1/Pumps/Pump2/DischargePressure\",\"Site1/Pumps/Pump2/Status\",\"Site1/Compressors/Comp1/InletPressure\",\"Site1/Compressors/Comp1/OutletPressure\",\"Site1/Compressors/Comp1/Temperature\",\"Site1/Compressors/Comp1/Speed\",\"Site1/Compressors/Comp1/Status\",\"Site1/HMI/ProductionCount\",\"Site1/HMI/DowntimeMinutes\",\"Site1/HMI/OEE\",\"Site1/HMI/ActiveAlarms\",\"Site2/Reactors/Reactor1/Temperature\",\"Site2/Reactors/Reactor1/Pressure\",\"Site2/Reactors/Reactor1/pHLevel\",\"Site2/Reactors/Reactor1/AgitatorSpeed\",\"Site2/Reactors/Reactor1/Status\",\"Site2/Reactors/Reactor1/SafetyInterlock\",\"Site2/Reactors/Reactor2/Temperature\",\"Site2/Reactors/Reactor2/Pressure\",\"Site2/Reactors/Reactor2/pHLevel\",\"Site2/Reactors/Reactor2/AgitatorSpeed\",\"Site2/Reactors/Reactor2/Status\",\"Site2/Reactors/Reactor2/SafetyInterlock\",\"Site2/Conveyors/Conveyor1/Speed\",\"Site2/Conveyors/Conveyor1/LoadWeight\",\"Site2/Conveyors/Conveyor1/Status\",\"Site2/Conveyors/Conveyor2/Speed\",\"Site2/Conveyors/Conveyor2/LoadWeight\",\"Site2/Conveyors/Conveyor2/Status\",\"Site2/HMI/BatchCount\",\"Site2/HMI/Efficiency\",\"Site2/HMI/ActiveAlarms\"]]}}]"
+        }
+      ],
+      "title": "Tag Browser (sqlth_te)",
+      "type": "joosttissen-grafanatreeview-panel"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "trlxrdZVk"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never"
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site1/Boilers/Boiler1/InletTemperature"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              },
+              {
+                "id": "displayName",
+                "value": "B1 Inlet Temp"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site1/Boilers/Boiler1/OutletTemperature"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              },
+              {
+                "id": "displayName",
+                "value": "B1 Outlet Temp"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site1/Boilers/Boiler1/InletPressure"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bar"
+              },
+              {
+                "id": "displayName",
+                "value": "B1 Inlet Pressure"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site1/Boilers/Boiler1/FlowRate"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "m3/h"
+              },
+              {
+                "id": "displayName",
+                "value": "B1 Flow Rate"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site1/Pumps/Pump1/Speed"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "rpm"
+              },
+              {
+                "id": "displayName",
+                "value": "Pump1 Speed"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site1/Pumps/Pump1/Current"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "amp"
+              },
+              {
+                "id": "displayName",
+                "value": "Pump1 Current"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site1/Compressors/Comp1/Temperature"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              },
+              {
+                "id": "displayName",
+                "value": "Comp1 Temp"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site2/Reactors/Reactor1/Temperature"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              },
+              {
+                "id": "displayName",
+                "value": "R1 Temperature"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site2/Reactors/Reactor1/pHLevel"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "displayName",
+                "value": "R1 pH Level"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site2/Conveyors/Conveyor1/Speed"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "velocityms"
+              },
+              {
+                "id": "displayName",
+                "value": "Conv1 Speed"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 17,
+        "x": 7,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "calcs": [
+            "last",
+            "min",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "A",
+          "scenarioId": "random_walk",
+          "alias": "Site1/Boilers/Boiler1/InletTemperature",
+          "startValue": 70,
+          "spread": 5,
+          "noise": 2.5
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "B",
+          "scenarioId": "random_walk",
+          "alias": "Site1/Boilers/Boiler1/OutletTemperature",
+          "startValue": 90,
+          "spread": 5,
+          "noise": 2.5
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "C",
+          "scenarioId": "random_walk",
+          "alias": "Site1/Boilers/Boiler1/InletPressure",
+          "startValue": 4.5,
+          "spread": 0.2,
+          "noise": 0.1
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "D",
+          "scenarioId": "random_walk",
+          "alias": "Site1/Boilers/Boiler1/FlowRate",
+          "startValue": 120,
+          "spread": 10,
+          "noise": 5.0
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "E",
+          "scenarioId": "random_walk",
+          "alias": "Site1/Pumps/Pump1/Speed",
+          "startValue": 1450,
+          "spread": 50,
+          "noise": 25.0
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "F",
+          "scenarioId": "random_walk",
+          "alias": "Site1/Pumps/Pump1/Current",
+          "startValue": 28,
+          "spread": 2,
+          "noise": 1.0
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "G",
+          "scenarioId": "random_walk",
+          "alias": "Site1/Compressors/Comp1/Temperature",
+          "startValue": 55,
+          "spread": 3,
+          "noise": 1.5
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "H",
+          "scenarioId": "random_walk",
+          "alias": "Site2/Reactors/Reactor1/Temperature",
+          "startValue": 185,
+          "spread": 8,
+          "noise": 4.0
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "I",
+          "scenarioId": "random_walk",
+          "alias": "Site2/Reactors/Reactor1/pHLevel",
+          "startValue": 7.2,
+          "spread": 0.3,
+          "noise": 0.15
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "J",
+          "scenarioId": "random_walk",
+          "alias": "Site2/Conveyors/Conveyor1/Speed",
+          "startValue": 0.8,
+          "spread": 0.1,
+          "noise": 0.05
+        }
+      ],
+      "title": "Tag Values \u2013 Ignition Historian (sqlt_data) \u2014 Selected: ${selected_tags}",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "testdata",
+        "uid": "trlxrdZVk"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "showPoints": "never"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 17,
+        "x": 7,
+        "y": 12
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "calcs": [
+            "last",
+            "min",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "A",
+          "scenarioId": "random_walk",
+          "alias": "Site1/HMI/OEE",
+          "startValue": 85,
+          "spread": 5
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "B",
+          "scenarioId": "random_walk",
+          "alias": "Site1/HMI/ProductionCount",
+          "startValue": 4200,
+          "spread": 100
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "C",
+          "scenarioId": "random_walk",
+          "alias": "Site1/HMI/DowntimeMinutes",
+          "startValue": 8,
+          "spread": 3
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "D",
+          "scenarioId": "random_walk",
+          "alias": "Site2/HMI/Efficiency",
+          "startValue": 78,
+          "spread": 6
+        },
+        {
+          "datasource": {
+            "type": "testdata",
+            "uid": "trlxrdZVk"
+          },
+          "refId": "E",
+          "scenarioId": "random_walk",
+          "alias": "Site2/HMI/BatchCount",
+          "startValue": 32,
+          "spread": 4
+        }
+      ],
+      "title": "KPI / HMI Values",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": [
+    "ignition",
+    "historian"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {},
+        "hide": 2,
+        "includeAll": false,
+        "multi": true,
+        "name": "selected_tags",
+        "options": [],
+        "query": "",
+        "refresh": 0,
+        "type": "custom",
+        "label": "Selected tags"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Ignition Historian \u2013 Tag Browser & Values",
+  "uid": "ignition-historian-demo",
+  "version": 1,
+  "weekStart": ""
+}
