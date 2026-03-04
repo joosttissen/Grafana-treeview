@@ -4,7 +4,13 @@
   "name": "Ignition Historian Tag Tree Picker",
   "id": "joosttissen-grafanatreeview-panel",
   "info": {
-    "keywords": ["panel", "ignition", "historian", "tree", "tags"],
+    "keywords": [
+      "panel",
+      "ignition",
+      "historian",
+      "tree",
+      "tags"
+    ],
     "description": "Tree picker voor Ignition Historian tags met multi-select en variable integratie.",
     "author": {
       "name": "Joosttissen"
@@ -15,7 +21,7 @@
     },
     "links": [],
     "screenshots": [],
-    "version": "%VERSION%",
+    "version": "1.0.1",
     "updated": "%TODAY%"
   },
   "dependencies": {

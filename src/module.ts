@@ -3,7 +3,6 @@ import { TreePickerPanel } from './components/TreePickerPanel';
 import { defaultOptions, TreePickerOptions } from './types';
 
 export const plugin = new PanelPlugin<TreePickerOptions>(TreePickerPanel)
-  .setDefaults(defaultOptions)
   .setPanelOptions((builder) => {
   return builder
     .addTextInput({

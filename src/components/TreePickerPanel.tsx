@@ -321,7 +321,12 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
           onChange={(event) => setSearch(event.currentTarget.value)}
           width={40}
         />
-        <span className={styles.helper}>{selectedPaths.size} geselecteerd</span>
+        <span className={styles.helper}>
+          {selectedPaths.size} geselecteerd
+          <span style={{ marginLeft: 8, fontSize: 10, opacity: 0.5 }}>
+            [{data.series.length}fr/{rows.length}r/{visibleNodes.length}v]
+          </span>
+        </span>
       </HorizontalGroup>
 
       <div className={styles.tree}>
