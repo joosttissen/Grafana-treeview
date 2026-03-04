@@ -129,8 +129,13 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
       if (!pathField) {
         continue;
       }
-      for (let index = 0; index < pathField.values.length; index++) {
-        const raw = (pathField.values as unknown as unknown[])[index];
+      // In Grafana 10+ field.values is a plain array; support both plain array and legacy Vector
+      const values: unknown[] = Array.isArray(pathField.values)
+        ? (pathField.values as unknown[])
+        : Array.from({ length: (pathField.values as { length: number }).length }, (_, i) =>
+            (pathField.values as { get: (i: number) => unknown }).get(i)
+          );
+      for (const raw of values) {
         const path = String(raw ?? '').trim();
         if (path.length > 0) {
           result.push({ path });

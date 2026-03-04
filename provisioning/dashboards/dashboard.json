@@ -24,10 +24,15 @@
   "panels": [
     {
       "datasource": {
-        "type": "grafana-testdata-datasource",
+        "type": "testdata",
         "uid": "trlxrdZVk"
       },
-      "gridPos": { "h": 16, "w": 8, "x": 0, "y": 0 },
+      "gridPos": {
+        "h": 16,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
       "id": 1,
       "options": {
         "variableName": "selected_tags",
@@ -40,23 +45,28 @@
       "targets": [
         {
           "datasource": {
-            "type": "grafana-testdata-datasource",
+            "type": "testdata",
             "uid": "trlxrdZVk"
           },
           "refId": "A",
           "scenarioId": "raw_frame",
-          "rawFrameContent": "[{\"columns\":[{\"text\":\"id\",\"type\":\"number\"},{\"text\":\"path\",\"type\":\"string\"}],\"rows\":[[1,\"Site1/Boilers/Boiler1/InletTemperature\"],[2,\"Site1/Boilers/Boiler1/OutletTemperature\"],[3,\"Site1/Boilers/Boiler1/InletPressure\"],[4,\"Site1/Boilers/Boiler1/OutletPressure\"],[5,\"Site1/Boilers/Boiler1/FlowRate\"],[6,\"Site1/Boilers/Boiler1/Status\"],[7,\"Site1/Boilers/Boiler1/AlarmActive\"],[8,\"Site1/Boilers/Boiler2/InletTemperature\"],[9,\"Site1/Boilers/Boiler2/OutletTemperature\"],[10,\"Site1/Boilers/Boiler2/InletPressure\"],[11,\"Site1/Boilers/Boiler2/OutletPressure\"],[12,\"Site1/Boilers/Boiler2/FlowRate\"],[13,\"Site1/Boilers/Boiler2/Status\"],[14,\"Site1/Boilers/Boiler2/AlarmActive\"],[15,\"Site1/Pumps/Pump1/Speed\"],[16,\"Site1/Pumps/Pump1/Current\"],[17,\"Site1/Pumps/Pump1/FlowRate\"],[18,\"Site1/Pumps/Pump1/DischargePressure\"],[19,\"Site1/Pumps/Pump1/Status\"],[20,\"Site1/Pumps/Pump2/Speed\"],[21,\"Site1/Pumps/Pump2/Current\"],[22,\"Site1/Pumps/Pump2/FlowRate\"],[23,\"Site1/Pumps/Pump2/DischargePressure\"],[24,\"Site1/Pumps/Pump2/Status\"],[25,\"Site1/Compressors/Comp1/InletPressure\"],[26,\"Site1/Compressors/Comp1/OutletPressure\"],[27,\"Site1/Compressors/Comp1/Temperature\"],[28,\"Site1/Compressors/Comp1/Speed\"],[29,\"Site1/Compressors/Comp1/Status\"],[30,\"Site1/HMI/ProductionCount\"],[31,\"Site1/HMI/DowntimeMinutes\"],[32,\"Site1/HMI/OEE\"],[33,\"Site1/HMI/ActiveAlarms\"],[34,\"Site2/Reactors/Reactor1/Temperature\"],[35,\"Site2/Reactors/Reactor1/Pressure\"],[36,\"Site2/Reactors/Reactor1/pHLevel\"],[37,\"Site2/Reactors/Reactor1/AgitatorSpeed\"],[38,\"Site2/Reactors/Reactor1/Status\"],[39,\"Site2/Reactors/Reactor1/SafetyInterlock\"],[40,\"Site2/Reactors/Reactor2/Temperature\"],[41,\"Site2/Reactors/Reactor2/Pressure\"],[42,\"Site2/Reactors/Reactor2/pHLevel\"],[43,\"Site2/Reactors/Reactor2/AgitatorSpeed\"],[44,\"Site2/Reactors/Reactor2/Status\"],[45,\"Site2/Reactors/Reactor2/SafetyInterlock\"],[46,\"Site2/Conveyors/Conveyor1/Speed\"],[47,\"Site2/Conveyors/Conveyor1/LoadWeight\"],[48,\"Site2/Conveyors/Conveyor1/Status\"],[49,\"Site2/Conveyors/Conveyor2/Speed\"],[50,\"Site2/Conveyors/Conveyor2/LoadWeight\"],[51,\"Site2/Conveyors/Conveyor2/Status\"],[52,\"Site2/HMI/BatchCount\"],[53,\"Site2/HMI/Efficiency\"],[54,\"Site2/HMI/ActiveAlarms\"]]}]"
+          "rawFrameContent": "[{\"schema\":{\"name\":\"tags\",\"fields\":[{\"name\":\"id\",\"type\":\"number\",\"typeInfo\":{\"frame\":\"int64\"}},{\"name\":\"path\",\"type\":\"string\",\"typeInfo\":{\"frame\":\"string\"}}]},\"data\":{\"values\":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54],[\"Site1/Boilers/Boiler1/InletTemperature\",\"Site1/Boilers/Boiler1/OutletTemperature\",\"Site1/Boilers/Boiler1/InletPressure\",\"Site1/Boilers/Boiler1/OutletPressure\",\"Site1/Boilers/Boiler1/FlowRate\",\"Site1/Boilers/Boiler1/Status\",\"Site1/Boilers/Boiler1/AlarmActive\",\"Site1/Boilers/Boiler2/InletTemperature\",\"Site1/Boilers/Boiler2/OutletTemperature\",\"Site1/Boilers/Boiler2/InletPressure\",\"Site1/Boilers/Boiler2/OutletPressure\",\"Site1/Boilers/Boiler2/FlowRate\",\"Site1/Boilers/Boiler2/Status\",\"Site1/Boilers/Boiler2/AlarmActive\",\"Site1/Pumps/Pump1/Speed\",\"Site1/Pumps/Pump1/Current\",\"Site1/Pumps/Pump1/FlowRate\",\"Site1/Pumps/Pump1/DischargePressure\",\"Site1/Pumps/Pump1/Status\",\"Site1/Pumps/Pump2/Speed\",\"Site1/Pumps/Pump2/Current\",\"Site1/Pumps/Pump2/FlowRate\",\"Site1/Pumps/Pump2/DischargePressure\",\"Site1/Pumps/Pump2/Status\",\"Site1/Compressors/Comp1/InletPressure\",\"Site1/Compressors/Comp1/OutletPressure\",\"Site1/Compressors/Comp1/Temperature\",\"Site1/Compressors/Comp1/Speed\",\"Site1/Compressors/Comp1/Status\",\"Site1/HMI/ProductionCount\",\"Site1/HMI/DowntimeMinutes\",\"Site1/HMI/OEE\",\"Site1/HMI/ActiveAlarms\",\"Site2/Reactors/Reactor1/Temperature\",\"Site2/Reactors/Reactor1/Pressure\",\"Site2/Reactors/Reactor1/pHLevel\",\"Site2/Reactors/Reactor1/AgitatorSpeed\",\"Site2/Reactors/Reactor1/Status\",\"Site2/Reactors/Reactor1/SafetyInterlock\",\"Site2/Reactors/Reactor2/Temperature\",\"Site2/Reactors/Reactor2/Pressure\",\"Site2/Reactors/Reactor2/pHLevel\",\"Site2/Reactors/Reactor2/AgitatorSpeed\",\"Site2/Reactors/Reactor2/Status\",\"Site2/Reactors/Reactor2/SafetyInterlock\",\"Site2/Conveyors/Conveyor1/Speed\",\"Site2/Conveyors/Conveyor1/LoadWeight\",\"Site2/Conveyors/Conveyor1/Status\",\"Site2/Conveyors/Conveyor2/Speed\",\"Site2/Conveyors/Conveyor2/LoadWeight\",\"Site2/Conveyors/Conveyor2/Status\",\"Site2/HMI/BatchCount\",\"Site2/HMI/Efficiency\",\"Site2/HMI/ActiveAlarms\"]]}}]"
         }
       ],
-      "title": "Ignition Tag Tree – Eager mode",
+      "title": "Ignition Tag Tree \u2013 Eager mode",
       "type": "joosttissen-grafanatreeview-panel"
     },
     {
       "datasource": {
-        "type": "grafana-testdata-datasource",
+        "type": "testdata",
         "uid": "trlxrdZVk"
       },
-      "gridPos": { "h": 16, "w": 8, "x": 8, "y": 0 },
+      "gridPos": {
+        "h": 16,
+        "w": 8,
+        "x": 8,
+        "y": 0
+      },
       "id": 2,
       "options": {
         "variableName": "selected_tags",
@@ -69,15 +79,15 @@
       "targets": [
         {
           "datasource": {
-            "type": "grafana-testdata-datasource",
+            "type": "testdata",
             "uid": "trlxrdZVk"
           },
           "refId": "A",
           "scenarioId": "raw_frame",
-          "rawFrameContent": "[{\"columns\":[{\"text\":\"id\",\"type\":\"number\"},{\"text\":\"path\",\"type\":\"string\"}],\"rows\":[[1,\"Site1/Boilers/Boiler1/InletTemperature\"],[2,\"Site1/Boilers/Boiler1/OutletTemperature\"],[3,\"Site1/Boilers/Boiler1/InletPressure\"],[4,\"Site1/Boilers/Boiler1/OutletPressure\"],[5,\"Site1/Boilers/Boiler1/FlowRate\"],[6,\"Site1/Boilers/Boiler1/Status\"],[7,\"Site1/Boilers/Boiler1/AlarmActive\"],[8,\"Site1/Boilers/Boiler2/InletTemperature\"],[9,\"Site1/Boilers/Boiler2/OutletTemperature\"],[10,\"Site1/Boilers/Boiler2/InletPressure\"],[11,\"Site1/Boilers/Boiler2/OutletPressure\"],[12,\"Site1/Boilers/Boiler2/FlowRate\"],[13,\"Site1/Boilers/Boiler2/Status\"],[14,\"Site1/Boilers/Boiler2/AlarmActive\"],[15,\"Site1/Pumps/Pump1/Speed\"],[16,\"Site1/Pumps/Pump1/Current\"],[17,\"Site1/Pumps/Pump1/FlowRate\"],[18,\"Site1/Pumps/Pump1/DischargePressure\"],[19,\"Site1/Pumps/Pump1/Status\"],[20,\"Site1/Pumps/Pump2/Speed\"],[21,\"Site1/Pumps/Pump2/Current\"],[22,\"Site1/Pumps/Pump2/FlowRate\"],[23,\"Site1/Pumps/Pump2/DischargePressure\"],[24,\"Site1/Pumps/Pump2/Status\"],[25,\"Site1/Compressors/Comp1/InletPressure\"],[26,\"Site1/Compressors/Comp1/OutletPressure\"],[27,\"Site1/Compressors/Comp1/Temperature\"],[28,\"Site1/Compressors/Comp1/Speed\"],[29,\"Site1/Compressors/Comp1/Status\"],[30,\"Site1/HMI/ProductionCount\"],[31,\"Site1/HMI/DowntimeMinutes\"],[32,\"Site1/HMI/OEE\"],[33,\"Site1/HMI/ActiveAlarms\"],[34,\"Site2/Reactors/Reactor1/Temperature\"],[35,\"Site2/Reactors/Reactor1/Pressure\"],[36,\"Site2/Reactors/Reactor1/pHLevel\"],[37,\"Site2/Reactors/Reactor1/AgitatorSpeed\"],[38,\"Site2/Reactors/Reactor1/Status\"],[39,\"Site2/Reactors/Reactor1/SafetyInterlock\"],[40,\"Site2/Reactors/Reactor2/Temperature\"],[41,\"Site2/Reactors/Reactor2/Pressure\"],[42,\"Site2/Reactors/Reactor2/pHLevel\"],[43,\"Site2/Reactors/Reactor2/AgitatorSpeed\"],[44,\"Site2/Reactors/Reactor2/Status\"],[45,\"Site2/Reactors/Reactor2/SafetyInterlock\"],[46,\"Site2/Conveyors/Conveyor1/Speed\"],[47,\"Site2/Conveyors/Conveyor1/LoadWeight\"],[48,\"Site2/Conveyors/Conveyor1/Status\"],[49,\"Site2/Conveyors/Conveyor2/Speed\"],[50,\"Site2/Conveyors/Conveyor2/LoadWeight\"],[51,\"Site2/Conveyors/Conveyor2/Status\"],[52,\"Site2/HMI/BatchCount\"],[53,\"Site2/HMI/Efficiency\"],[54,\"Site2/HMI/ActiveAlarms\"]]}]"
+          "rawFrameContent": "[{\"schema\":{\"name\":\"tags\",\"fields\":[{\"name\":\"id\",\"type\":\"number\",\"typeInfo\":{\"frame\":\"int64\"}},{\"name\":\"path\",\"type\":\"string\",\"typeInfo\":{\"frame\":\"string\"}}]},\"data\":{\"values\":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54],[\"Site1/Boilers/Boiler1/InletTemperature\",\"Site1/Boilers/Boiler1/OutletTemperature\",\"Site1/Boilers/Boiler1/InletPressure\",\"Site1/Boilers/Boiler1/OutletPressure\",\"Site1/Boilers/Boiler1/FlowRate\",\"Site1/Boilers/Boiler1/Status\",\"Site1/Boilers/Boiler1/AlarmActive\",\"Site1/Boilers/Boiler2/InletTemperature\",\"Site1/Boilers/Boiler2/OutletTemperature\",\"Site1/Boilers/Boiler2/InletPressure\",\"Site1/Boilers/Boiler2/OutletPressure\",\"Site1/Boilers/Boiler2/FlowRate\",\"Site1/Boilers/Boiler2/Status\",\"Site1/Boilers/Boiler2/AlarmActive\",\"Site1/Pumps/Pump1/Speed\",\"Site1/Pumps/Pump1/Current\",\"Site1/Pumps/Pump1/FlowRate\",\"Site1/Pumps/Pump1/DischargePressure\",\"Site1/Pumps/Pump1/Status\",\"Site1/Pumps/Pump2/Speed\",\"Site1/Pumps/Pump2/Current\",\"Site1/Pumps/Pump2/FlowRate\",\"Site1/Pumps/Pump2/DischargePressure\",\"Site1/Pumps/Pump2/Status\",\"Site1/Compressors/Comp1/InletPressure\",\"Site1/Compressors/Comp1/OutletPressure\",\"Site1/Compressors/Comp1/Temperature\",\"Site1/Compressors/Comp1/Speed\",\"Site1/Compressors/Comp1/Status\",\"Site1/HMI/ProductionCount\",\"Site1/HMI/DowntimeMinutes\",\"Site1/HMI/OEE\",\"Site1/HMI/ActiveAlarms\",\"Site2/Reactors/Reactor1/Temperature\",\"Site2/Reactors/Reactor1/Pressure\",\"Site2/Reactors/Reactor1/pHLevel\",\"Site2/Reactors/Reactor1/AgitatorSpeed\",\"Site2/Reactors/Reactor1/Status\",\"Site2/Reactors/Reactor1/SafetyInterlock\",\"Site2/Reactors/Reactor2/Temperature\",\"Site2/Reactors/Reactor2/Pressure\",\"Site2/Reactors/Reactor2/pHLevel\",\"Site2/Reactors/Reactor2/AgitatorSpeed\",\"Site2/Reactors/Reactor2/Status\",\"Site2/Reactors/Reactor2/SafetyInterlock\",\"Site2/Conveyors/Conveyor1/Speed\",\"Site2/Conveyors/Conveyor1/LoadWeight\",\"Site2/Conveyors/Conveyor1/Status\",\"Site2/Conveyors/Conveyor2/Speed\",\"Site2/Conveyors/Conveyor2/LoadWeight\",\"Site2/Conveyors/Conveyor2/Status\",\"Site2/HMI/BatchCount\",\"Site2/HMI/Efficiency\",\"Site2/HMI/ActiveAlarms\"]]}}]"
         }
       ],
-      "title": "Ignition Tag Tree – Lazy mode",
+      "title": "Ignition Tag Tree \u2013 Lazy mode",
       "type": "joosttissen-grafanatreeview-panel"
     }
   ],
@@ -108,6 +118,6 @@
   "timezone": "",
   "title": "Ignition Historian Tag Tree Picker",
   "uid": "a538aeff-5a8a-42a5-901c-938d896fdd6f",
-  "version": 2,
+  "version": 3,
   "weekStart": ""
 }

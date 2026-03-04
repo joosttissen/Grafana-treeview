@@ -71,8 +71,8 @@
     "@grafana/data": "^12.3.2",
     "@grafana/i18n": "^12.3.2",
     "@grafana/runtime": "^12.3.2",
-    "@grafana/ui": "^12.3.2",
     "@grafana/schema": "^12.3.2",
+    "@grafana/ui": "^12.3.2",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
     "react-window": "^1.8.10"
