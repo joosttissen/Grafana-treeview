@@ -201,13 +201,14 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
     if (searchTerm.length > 0) {
       // In both eager and lazy mode, search directly against raw rows so lazy
       // nodes that haven't been loaded yet are also found.
+      // Show the full path as the label (flat list, depth 0) so results are readable.
       return rows
         .filter((row) => row.path.toLowerCase().includes(searchTerm))
         .map((row) => {
           const segments = row.path.split(delimiter);
           return {
             id: segments.join('/'),
-            name: segments[segments.length - 1],
+            name: row.path,
             fullPath: row.path,
             isFolder: false,
             depth: 0,
