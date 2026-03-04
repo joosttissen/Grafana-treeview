@@ -174,6 +174,7 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
     if (!options.enableLazyLoad) {
       return;
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLazyTree(buildRootsLazy(rows, delimiter, rootFilter));
     setLoadedNodeIds(new Set());
     setExpandedIds(new Set());
@@ -192,6 +193,7 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
   useEffect(() => {
     if (!options.enableLazyLoad && !didInitExpand.current && initialExpanded.size > 0) {
       didInitExpand.current = true;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setExpandedIds(initialExpanded);
     }
   }, [initialExpanded, options.enableLazyLoad]);
