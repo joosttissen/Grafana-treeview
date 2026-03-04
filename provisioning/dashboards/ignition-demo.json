@@ -382,7 +382,21 @@
         }
       ],
       "title": "Tag Values \u2013 Ignition Historian (sqlt_data) \u2014 Selected: ${selected_tags}",
-      "type": "timeseries"
+      "type": "timeseries",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "pattern": "Time|${selected_tags:regex}"
+            }
+          }
+        }
+      ]
     },
     {
       "datasource": {
@@ -484,7 +498,21 @@
         }
       ],
       "title": "KPI / HMI Values",
-      "type": "timeseries"
+      "type": "timeseries",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "pattern": "Time|${selected_tags:regex}"
+            }
+          }
+        }
+      ]
     }
   ],
   "refresh": "30s",
