@@ -120,6 +120,7 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const toolbarRef = useRef<HTMLDivElement>(null);
   const [listHeight, setListHeight] = useState(height - 60);
+  const didInitExpand = useRef(false);
 
   useEffect(() => {
     if (!toolbarRef.current) { return; }
@@ -180,7 +181,7 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
 
   const tree = options.enableLazyLoad ? lazyTree : eagerTree;
 
-  // Auto-expand to defaultExpandDepth in eager mode
+  // Auto-expand to defaultExpandDepth in eager mode – only on first load
   const initialExpanded = useMemo(() => {
     if (options.enableLazyLoad) {
       return new Set<string>();
@@ -189,19 +190,33 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
   }, [eagerTree, options.defaultExpandDepth, options.enableLazyLoad]);
 
   useEffect(() => {
-    if (!options.enableLazyLoad) {
+    if (!options.enableLazyLoad && !didInitExpand.current && initialExpanded.size > 0) {
+      didInitExpand.current = true;
       setExpandedIds(initialExpanded);
     }
   }, [initialExpanded, options.enableLazyLoad]);
 
   const visibleNodes = useMemo(() => {
-    const flattened = flattenVisibleNodes(tree, expandedIds);
     const searchTerm = search.trim().toLowerCase();
-    if (searchTerm.length === 0) {
-      return flattened;
+    if (searchTerm.length > 0) {
+      // In both eager and lazy mode, search directly against raw rows so lazy
+      // nodes that haven't been loaded yet are also found.
+      return rows
+        .filter((row) => row.path.toLowerCase().includes(searchTerm))
+        .map((row) => {
+          const segments = row.path.split(delimiter);
+          return {
+            id: segments.join('/'),
+            name: segments[segments.length - 1],
+            fullPath: row.path,
+            isFolder: false,
+            depth: 0,
+            childCount: 0,
+          } as FlatTreeNode;
+        });
     }
-    return flattened.filter((node) => node.fullPath.toLowerCase().includes(searchTerm));
-  }, [tree, expandedIds, search]);
+    return flattenVisibleNodes(tree, expandedIds);
+  }, [tree, expandedIds, search, rows, delimiter]);
 
   const variableName = (options.variableName || 'selected_tags').trim();
 
