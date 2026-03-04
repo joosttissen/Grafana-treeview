@@ -13,8 +13,8 @@ test('should render tree picker panel shell', async ({
 test('should show panel specific options in editor', async ({
   panelEditPage,
 }) => {
-  await panelEditPage.setVisualization('Grafana-Treeview');
-  const options = panelEditPage.getCustomOptions('Grafana-Treeview');
+  await panelEditPage.setVisualization('Ignition Historian Tag Tree Picker');
+  const options = panelEditPage.getCustomOptions('Ignition Historian Tag Tree Picker');
   await expect(options.getTextInput('Variable name')).toBeVisible();
   await expect(options.getTextInput('Path delimiter')).toBeVisible();
 });
