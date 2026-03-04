@@ -316,17 +316,12 @@ export const TreePickerPanel: React.FC<Props> = ({ options, data, width, height 
     <div className={styles.wrapper} style={{ width, height }}>
       <HorizontalGroup className={styles.toolbar} justify="space-between" spacing="sm">
         <Input
-          placeholder="Zoek tags..."
+          placeholder={`DEBUG: ${data.series.length}fr / ${rows.length}rows / ${visibleNodes.length}visible`}
           value={search}
           onChange={(event) => setSearch(event.currentTarget.value)}
           width={40}
         />
-        <span className={styles.helper}>
-          {selectedPaths.size} geselecteerd
-          <span style={{ marginLeft: 8, fontSize: 10, opacity: 0.5 }}>
-            [{data.series.length}fr/{rows.length}r/{visibleNodes.length}v]
-          </span>
-        </span>
+        <span className={styles.helper}>{selectedPaths.size} geselecteerd</span>
       </HorizontalGroup>
 
       <div className={styles.tree}>
