@@ -27,30 +27,28 @@
         "type": "grafana-testdata-datasource",
         "uid": "trlxrdZVk"
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 0
-      },
+      "gridPos": { "h": 16, "w": 8, "x": 0, "y": 0 },
       "id": 1,
       "options": {
-        "seriesCountSize": "sm",
-        "showSeriesCount": false,
-        "text": "Default value of text input option"
+        "variableName": "selected_tags",
+        "delimiter": "/",
+        "rootFilter": "",
+        "defaultExpandDepth": 1,
+        "enableFolderSelect": false,
+        "enableLazyLoad": false
       },
       "targets": [
         {
           "datasource": {
             "type": "grafana-testdata-datasource",
-            "uid": "db84e60d-b92a-4089-82cb-34842fb1754b"
+            "uid": "trlxrdZVk"
           },
           "refId": "A",
           "scenarioId": "raw_frame",
-          "rawFrameContent": "[\n  {\n    \"columns\": [\n      {\n        \"text\": \"Time\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"Label\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"Value\",\n        \"type\": \"number\"\n      }\n    ],\n    \"rows\": [\n      [1609459200000, \"A\", 10],\n      [1609462800000, \"B\", 20],\n      [1609466400000, \"C\", 15],\n      [1609470000000, \"D\", 25],\n      [1609473600000, \"E\", 30]\n    ]\n  },\n{\n    \"columns\": [\n      {\n        \"text\": \"Time\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"Label\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"Value\",\n        \"type\": \"number\"\n      }\n    ],\n    \"rows\": [\n      [1609459200000, \"A\", 40],\n      [1609462800000, \"B\", 50],\n      [1609466400000, \"C\", 45],\n      [1609470000000, \"D\", 55],\n      [1609473600000, \"E\", 60]\n    ]\n  }\n]"
+          "rawFrameContent": "[{\"columns\":[{\"text\":\"id\",\"type\":\"number\"},{\"text\":\"path\",\"type\":\"string\"}],\"rows\":[[1,\"Site1/Boilers/Boiler1/InletTemperature\"],[2,\"Site1/Boilers/Boiler1/OutletTemperature\"],[3,\"Site1/Boilers/Boiler1/InletPressure\"],[4,\"Site1/Boilers/Boiler1/OutletPressure\"],[5,\"Site1/Boilers/Boiler1/FlowRate\"],[6,\"Site1/Boilers/Boiler1/Status\"],[7,\"Site1/Boilers/Boiler1/AlarmActive\"],[8,\"Site1/Boilers/Boiler2/InletTemperature\"],[9,\"Site1/Boilers/Boiler2/OutletTemperature\"],[10,\"Site1/Boilers/Boiler2/InletPressure\"],[11,\"Site1/Boilers/Boiler2/OutletPressure\"],[12,\"Site1/Boilers/Boiler2/FlowRate\"],[13,\"Site1/Boilers/Boiler2/Status\"],[14,\"Site1/Boilers/Boiler2/AlarmActive\"],[15,\"Site1/Pumps/Pump1/Speed\"],[16,\"Site1/Pumps/Pump1/Current\"],[17,\"Site1/Pumps/Pump1/FlowRate\"],[18,\"Site1/Pumps/Pump1/DischargePressure\"],[19,\"Site1/Pumps/Pump1/Status\"],[20,\"Site1/Pumps/Pump2/Speed\"],[21,\"Site1/Pumps/Pump2/Current\"],[22,\"Site1/Pumps/Pump2/FlowRate\"],[23,\"Site1/Pumps/Pump2/DischargePressure\"],[24,\"Site1/Pumps/Pump2/Status\"],[25,\"Site1/Compressors/Comp1/InletPressure\"],[26,\"Site1/Compressors/Comp1/OutletPressure\"],[27,\"Site1/Compressors/Comp1/Temperature\"],[28,\"Site1/Compressors/Comp1/Speed\"],[29,\"Site1/Compressors/Comp1/Status\"],[30,\"Site1/HMI/ProductionCount\"],[31,\"Site1/HMI/DowntimeMinutes\"],[32,\"Site1/HMI/OEE\"],[33,\"Site1/HMI/ActiveAlarms\"],[34,\"Site2/Reactors/Reactor1/Temperature\"],[35,\"Site2/Reactors/Reactor1/Pressure\"],[36,\"Site2/Reactors/Reactor1/pHLevel\"],[37,\"Site2/Reactors/Reactor1/AgitatorSpeed\"],[38,\"Site2/Reactors/Reactor1/Status\"],[39,\"Site2/Reactors/Reactor1/SafetyInterlock\"],[40,\"Site2/Reactors/Reactor2/Temperature\"],[41,\"Site2/Reactors/Reactor2/Pressure\"],[42,\"Site2/Reactors/Reactor2/pHLevel\"],[43,\"Site2/Reactors/Reactor2/AgitatorSpeed\"],[44,\"Site2/Reactors/Reactor2/Status\"],[45,\"Site2/Reactors/Reactor2/SafetyInterlock\"],[46,\"Site2/Conveyors/Conveyor1/Speed\"],[47,\"Site2/Conveyors/Conveyor1/LoadWeight\"],[48,\"Site2/Conveyors/Conveyor1/Status\"],[49,\"Site2/Conveyors/Conveyor2/Speed\"],[50,\"Site2/Conveyors/Conveyor2/LoadWeight\"],[51,\"Site2/Conveyors/Conveyor2/Status\"],[52,\"Site2/HMI/BatchCount\"],[53,\"Site2/HMI/Efficiency\"],[54,\"Site2/HMI/ActiveAlarms\"]]}]"
         }
       ],
-      "title": "Sample Panel Title",
+      "title": "Ignition Tag Tree – Eager mode",
       "type": "joosttissen-grafanatreeview-panel"
     },
     {
@@ -58,30 +56,28 @@
         "type": "grafana-testdata-datasource",
         "uid": "trlxrdZVk"
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 0
-      },
+      "gridPos": { "h": 16, "w": 8, "x": 8, "y": 0 },
       "id": 2,
       "options": {
-        "seriesCountSize": "sm",
-        "showSeriesCount": false,
-        "text": "Default value of text input option"
+        "variableName": "selected_tags",
+        "delimiter": "/",
+        "rootFilter": "",
+        "defaultExpandDepth": 1,
+        "enableFolderSelect": false,
+        "enableLazyLoad": true
       },
       "targets": [
         {
-          "alias": "",
           "datasource": {
             "type": "grafana-testdata-datasource",
-            "uid": "db84e60d-b92a-4089-82cb-34842fb1754b"
+            "uid": "trlxrdZVk"
           },
           "refId": "A",
-          "scenarioId": "no_data_points"
+          "scenarioId": "raw_frame",
+          "rawFrameContent": "[{\"columns\":[{\"text\":\"id\",\"type\":\"number\"},{\"text\":\"path\",\"type\":\"string\"}],\"rows\":[[1,\"Site1/Boilers/Boiler1/InletTemperature\"],[2,\"Site1/Boilers/Boiler1/OutletTemperature\"],[3,\"Site1/Boilers/Boiler1/InletPressure\"],[4,\"Site1/Boilers/Boiler1/OutletPressure\"],[5,\"Site1/Boilers/Boiler1/FlowRate\"],[6,\"Site1/Boilers/Boiler1/Status\"],[7,\"Site1/Boilers/Boiler1/AlarmActive\"],[8,\"Site1/Boilers/Boiler2/InletTemperature\"],[9,\"Site1/Boilers/Boiler2/OutletTemperature\"],[10,\"Site1/Boilers/Boiler2/InletPressure\"],[11,\"Site1/Boilers/Boiler2/OutletPressure\"],[12,\"Site1/Boilers/Boiler2/FlowRate\"],[13,\"Site1/Boilers/Boiler2/Status\"],[14,\"Site1/Boilers/Boiler2/AlarmActive\"],[15,\"Site1/Pumps/Pump1/Speed\"],[16,\"Site1/Pumps/Pump1/Current\"],[17,\"Site1/Pumps/Pump1/FlowRate\"],[18,\"Site1/Pumps/Pump1/DischargePressure\"],[19,\"Site1/Pumps/Pump1/Status\"],[20,\"Site1/Pumps/Pump2/Speed\"],[21,\"Site1/Pumps/Pump2/Current\"],[22,\"Site1/Pumps/Pump2/FlowRate\"],[23,\"Site1/Pumps/Pump2/DischargePressure\"],[24,\"Site1/Pumps/Pump2/Status\"],[25,\"Site1/Compressors/Comp1/InletPressure\"],[26,\"Site1/Compressors/Comp1/OutletPressure\"],[27,\"Site1/Compressors/Comp1/Temperature\"],[28,\"Site1/Compressors/Comp1/Speed\"],[29,\"Site1/Compressors/Comp1/Status\"],[30,\"Site1/HMI/ProductionCount\"],[31,\"Site1/HMI/DowntimeMinutes\"],[32,\"Site1/HMI/OEE\"],[33,\"Site1/HMI/ActiveAlarms\"],[34,\"Site2/Reactors/Reactor1/Temperature\"],[35,\"Site2/Reactors/Reactor1/Pressure\"],[36,\"Site2/Reactors/Reactor1/pHLevel\"],[37,\"Site2/Reactors/Reactor1/AgitatorSpeed\"],[38,\"Site2/Reactors/Reactor1/Status\"],[39,\"Site2/Reactors/Reactor1/SafetyInterlock\"],[40,\"Site2/Reactors/Reactor2/Temperature\"],[41,\"Site2/Reactors/Reactor2/Pressure\"],[42,\"Site2/Reactors/Reactor2/pHLevel\"],[43,\"Site2/Reactors/Reactor2/AgitatorSpeed\"],[44,\"Site2/Reactors/Reactor2/Status\"],[45,\"Site2/Reactors/Reactor2/SafetyInterlock\"],[46,\"Site2/Conveyors/Conveyor1/Speed\"],[47,\"Site2/Conveyors/Conveyor1/LoadWeight\"],[48,\"Site2/Conveyors/Conveyor1/Status\"],[49,\"Site2/Conveyors/Conveyor2/Speed\"],[50,\"Site2/Conveyors/Conveyor2/LoadWeight\"],[51,\"Site2/Conveyors/Conveyor2/Status\"],[52,\"Site2/HMI/BatchCount\"],[53,\"Site2/HMI/Efficiency\"],[54,\"Site2/HMI/ActiveAlarms\"]]}]"
         }
       ],
-      "title": "Sample Panel Title",
+      "title": "Ignition Tag Tree – Lazy mode",
       "type": "joosttissen-grafanatreeview-panel"
     }
   ],
@@ -89,7 +85,20 @@
   "schemaVersion": 39,
   "tags": [],
   "templating": {
-    "list": []
+    "list": [
+      {
+        "current": {},
+        "hide": 0,
+        "includeAll": false,
+        "multi": true,
+        "name": "selected_tags",
+        "options": [],
+        "query": "",
+        "refresh": 0,
+        "type": "custom",
+        "label": "Selected tags"
+      }
+    ]
   },
   "time": {
     "from": "now-6h",
@@ -97,8 +106,8 @@
   },
   "timepicker": {},
   "timezone": "",
-  "title": "Provisioned grafana-treeview dashboard",
+  "title": "Ignition Historian Tag Tree Picker",
   "uid": "a538aeff-5a8a-42a5-901c-938d896fdd6f",
-  "version": 1,
+  "version": 2,
   "weekStart": ""
 }

@@ -22,6 +22,7 @@ export interface TreePickerOptions {
   rootFilter: string;
   defaultExpandDepth: number;
   enableFolderSelect: boolean;
+  enableLazyLoad: boolean;
 }
 
 export const defaultOptions: TreePickerOptions = {
@@ -30,4 +31,5 @@ export const defaultOptions: TreePickerOptions = {
   rootFilter: '',
   defaultExpandDepth: 1,
   enableFolderSelect: false,
+  enableLazyLoad: false,
 };

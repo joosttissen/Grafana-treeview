@@ -39,5 +39,11 @@ export const plugin = new PanelPlugin<TreePickerOptions>(TreePickerPanel)
       name: 'Enable folder select',
       description: 'Selecteert alle leaf tags onder een map',
       defaultValue: defaultOptions.enableFolderSelect,
+    })
+    .addBooleanSwitch({
+      path: 'enableLazyLoad',
+      name: 'Enable lazy loading',
+      description: 'Laad child-nodes pas in wanneer een map wordt geopend (efficiënt bij 10k+ tags)',
+      defaultValue: defaultOptions.enableLazyLoad,
     });
   });
